@@ -1,0 +1,15 @@
+{
+  "PROTOCOL.md": "94e3768a4fc87b8b3accc1eb0ec4e9818fe89c5bfca7e21cad11e41e5089ae56",
+  "inputs/cases.json": "5aa9e102499335700bde500146065b711b8a2c6083162c07a33ef485eb6c395e",
+  "inputs/trust.npz": "f6c07fef28c2e51d062c035bb9d3332a5d72db495803b8aa1ebdac2374a79dc7",
+  "study/run.py": "16197f8e76b91dd0828e13f246524cf478fff321ef1c73241a0238297eaf9a81",
+  "study/check.py": "07f0f1da45070b49eb3045e4a1457553e7aad39d512d6cc795b99afa73ceb5fb",
+  "study/make_inputs.py": "8bd28f2b8ff7db4e200c4e493d14a6cb22efb46b4a8e090f74931e4fa2cd1e3e",
+  "study/check_summary.py": "5328c4947015f5c27d6ca53b7fca101d09ba44b493cb9bd4b37ad064d00a9b3a",
+  "results/first/records.json": "cf404becef4ebdeadad73bd1d241772a98ff8a48c8f434dab1c9921c79990368",
+  "results/first/summary.json": "242ddc8926c859c199123081a09dd720de7d068e407dc864603252001f189210",
+  "results/first/trajectories.npz": "53a75f1a18942cda43b2c6dd644326c67682c147ee14904c3670f3119c372d91",
+  "results/condition-summary.json": "a6473dba3d552a49b29292033de11744168fc362eab07ea762d301244071577b",
+  "FINDINGS.md": "9c182028dd9411bebdde37b0c0824ba04267837c742b93ba7fdf4d154b331086",
+  "SOURCE.md": "b6cdfe4ff6c3d7509dec99c95266202f5bd3aa9ec7293ac675e19d4aa2131314"
+}

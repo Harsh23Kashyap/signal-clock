@@ -1,0 +1,32 @@
+{
+  "protocol_commit": "fa581e4",
+  "first_science_commit": "bcf1e82",
+  "paired_artifacts": [
+    {
+      "file": "records.json",
+      "sha256": "cf404becef4ebdeadad73bd1d241772a98ff8a48c8f434dab1c9921c79990368",
+      "bytes": 429361,
+      "first_equals_fresh": true
+    },
+    {
+      "file": "summary.json",
+      "sha256": "242ddc8926c859c199123081a09dd720de7d068e407dc864603252001f189210",
+      "bytes": 4987,
+      "first_equals_fresh": true
+    },
+    {
+      "file": "trajectories.npz",
+      "sha256": "53a75f1a18942cda43b2c6dd644326c67682c147ee14904c3670f3119c372d91",
+      "bytes": 44782233,
+      "first_equals_fresh": true
+    }
+  ],
+  "independent_checker": "Passed first and fresh:6912000updates,606985retrospectivebiaschecks,64identicalB1negativecontrols,primarybootstrap.",
+  "supplemental_summary_checker": "Added after first scoring to verify prespecified secondary grouping; no frozen outputs changed.",
+  "environment": {
+    "python": "3.12.12",
+    "numpy": "2.3.5",
+    "platform": "macOS-26.6-arm64-arm-64bit-Mach-O"
+  },
+  "original_author_code_executed": false
+}
