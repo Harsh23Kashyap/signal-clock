@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A consensus evidence desk: compare shared freshness clocks, repeated trust tags and correct agreement in a reproducible multi-robot simulation study."
+    />
+    <meta name="theme-color" content="#f6f2e8" />
+    <title>Signal Clock · Agreement is only half the story</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a href="#study" class="skip">Skip to study</a>
+    <header>
+      <a class="brand" href="#"
+        ><svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="11" />
+          <path d="M16 8v8l6 4M3 16h4M25 16h4" /></svg
+        >Signal Clock</a
+      >
+      <nav aria-label="Project">
+        <a href="https://arxiv.org/abs/2506.08807v2">Paper ↗</a
+        ><a href="https://github.com/Harsh23Kashyap/signal-clock"
+          >Code & evidence ↗</a
+        ><button id="theme" type="button" aria-pressed="false">
+          Dark view
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">An independent consensus diagnostic</p>
+          <h1 id="title">Agreement<br />can be <em>wrong.</em></h1>
+          <p class="lead">
+            Six simulated robots reach almost the same value. But their target
+            is somewhere else. What changes when trust observations arrive more
+            slowly than messages?
+          </p>
+          <button class="primary" id="open-desk" type="button">
+            Open the simulation desk <span aria-hidden="true">↗</span>
+          </button>
+          <p class="credit">
+            Harsh Kashyap · Related to work by Ballotta, Vékássy, Gil & Yemini.
+          </p>
+        </div>
+        <figure class="hero-figure">
+          <figcaption>
+            <span>Saved example / run 3</span
+            ><strong>Agreement ≠ correct agreement</strong>
+          </figcaption>
+          <svg
+            viewBox="0 0 480 190"
+            role="img"
+            aria-labelledby="example-title example-desc"
+          >
+            <title id="example-title">
+              Six states agree near39.918 instead of target5
+            </title>
+            <desc id="example-desc">
+              First B8ring case, seed0, wall-clock repeated-tag control at
+              step1200. Spread below0.000001 but maximum deviation34.918 from
+              nominal target5.
+            </desc>
+            <path class="axis" d="M35 100H445" />
+            <path class="target" d="M86.25 50V143" />
+            <text x="86.25" y="168" text-anchor="middle">Target 5</text>
+            <path class="connector" d="M405 30L444 70" />
+            <text x="405" y="22" text-anchor="end">All six ≈39.918</text>
+            <g class="robot-marks">
+              <circle cx="435" cy="85" r="6" />
+              <circle cx="442" cy="93" r="6" />
+              <circle cx="449" cy="101" r="6" />
+              <circle cx="435" cy="103" r="6" />
+              <circle cx="442" cy="111" r="6" />
+              <circle cx="449" cy="119" r="6" />
+            </g>
+            <text x="35" y="122">0</text>
+            <text x="445" y="150" text-anchor="end">40</text>
+          </svg>
+          <p>
+            Wall-clock / repeated tags · step 1200<br />First B = 8, ring case
+            in input order. Dots are offset for legibility; values are not
+            spatial robot positions.
+          </p>
+        </figure>
+      </section>
+      <section
+        id="study"
+        tabindex="-1"
+        class="study"
+        aria-labelledby="result-title"
+      >
+        <div>
+          <p class="eyebrow">The actual comparison</p>
+          <h2 id="result-title">
+            The new clock did<br />not beat the stronger control.
+          </h2>
+        </div>
+        <div>
+          <p>
+            Fresh-evidence timing versus a known-mean-rate clock, both with
+            deduplicated tags:
+          </p>
+          <div class="result-strip">
+            <span><strong>58</strong> better</span
+            ><span><strong>67</strong> worse</span
+            ><span><strong>3</strong> tied</span>
+          </div>
+          <p>
+            Mean change in final deviation <strong>+0.00366</strong> (positive
+            is worse). Seed-cluster 95% interval
+            <strong>[−0.05159, +0.06289]</strong>, including zero. 128 primary
+            cases.
+          </p>
+          <p class="small">
+            Authored stress conditions, not the paper’s original robot
+            experiment. All 192 cases, five controls and slower agreement remain
+            visible below.
+          </p>
+        </div>
+      </section>
+      <p id="catalog-state" role="status">Loading the saved run index…</p>
+      <section id="desk" hidden tabindex="-1" aria-labelledby="desk-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Simulation desk / 192 saved cases</p>
+            <h2 id="desk-title">Inspect the evidence clock.</h2>
+          </div>
+          <button type="button" id="close-desk" class="quiet">
+            Close desk ↑
+          </button>
+        </div>
+        <div class="selector-bar">
+          <label
+            >Refresh interval<select id="cadence">
+              <option value="all">All intervals</option>
+              <option value="1">B = 1 · independent every round</option>
+              <option value="8">B = 8 · repeated tags</option>
+              <option value="32">B = 32 · repeated tags</option>
+            </select></label
+          ><label
+            >Topology<select id="topology">
+              <option value="all">Both graphs</option>
+              <option value="ring">Directed ring</option>
+              <option value="path">Bidirectional path</option>
+            </select></label
+          ><label
+            >Find a run<input
+              id="search"
+              type="search"
+              placeholder="Run, seed, graph…" /></label
+          ><label class="run-label">Saved run<select id="case"></select></label>
+        </div>
+        <p id="run-state" role="status"></p>
+        <div id="run-body" hidden>
+          <p id="case-caption" class="case-caption"></p>
+          <div
+            id="arm-controls"
+            class="arm-controls"
+            role="group"
+            aria-label="Simulation control"
+          >
+            <button data-arm="0" type="button" aria-pressed="true">
+              A · Wall / repeated</button
+            ><button data-arm="1" type="button" aria-pressed="false">
+              B · Rate / repeated</button
+            ><button data-arm="2" type="button" aria-pressed="false">
+              C · Fresh / repeated</button
+            ><button data-arm="3" type="button" aria-pressed="false">
+              D · Rate / unique</button
+            ><button data-arm="4" type="button" aria-pressed="false">
+              E · Fresh / unique
+            </button>
+          </div>
+          <div class="replay">
+            <div class="network-panel">
+              <div class="panel-head">
+                <h3>Who is trusted now?</h3>
+                <output id="time-output">Step 0</output>
+              </div>
+              <p class="small">
+                Select a legitimate node. Its bold solid links are accepted;
+                dashed links are rejected. Faint links show the topology only.
+                The two square nodes send the attack value 40.
+              </p>
+              <div
+                id="network"
+                class="network"
+                role="group"
+                aria-label="Select a legitimate robot"
+              ></div>
+              <div class="clock-pair">
+                <div>
+                  <span>Communication updates elapsed</span
+                  ><strong id="elapsed">0</strong>
+                </div>
+                <div>
+                  <span>Fresh observations received</span
+                  ><strong id="fresh-count">1</strong>
+                </div>
+              </div>
+              <label for="time"
+                >Recorded step
+                <input
+                  id="time"
+                  type="range"
+                  min="0"
+                  max="1200"
+                  step="10"
+                  value="0"
+                  aria-describedby="frame-note"
+              /></label>
+              <div class="play-controls">
+                <button id="play" type="button">Play 12-second replay</button
+                ><button
+                  id="back-step"
+                  type="button"
+                  aria-label="Previous 10 steps"
+                >
+                  −10</button
+                ><button
+                  id="next-step"
+                  type="button"
+                  aria-label="Next 10 steps"
+                >
+                  +10</button
+                ><button id="reset" type="button">Reset</button>
+              </div>
+              <p class="small" id="frame-note">
+                121 saved frames, spaced 10 updates apart. Display playback does
+                not run a new simulation.
+              </p>
+            </div>
+            <div class="trajectory-panel">
+              <h3>Agreement and correctness</h3>
+              <div class="current-stats">
+                <p><span>Spread now</span><strong id="spread"></strong></p>
+                <p>
+                  <span>Max target deviation now</span
+                  ><strong id="deviation"></strong>
+                </p>
+              </div>
+              <p class="pan-hint">
+                On a narrow screen, pan the plot or focus it and use arrow keys.
+              </p>
+              <div
+                id="plot-scroll"
+                class="plot-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Six robot trajectories. Scroll horizontally if needed."
+              >
+                <svg
+                  id="trajectory"
+                  viewBox="0 0 680 260"
+                  role="img"
+                  aria-label="Six saved robot state trajectories and nominal target"
+                ></svg>
+              </div>
+              <div id="robot-legend" class="robot-legend"></div>
+              <p id="clock-note" class="small"></p>
+            </div>
+          </div>
+          <div class="analysis-row">
+            <div class="update-panel">
+              <p class="eyebrow">Try one update</p>
+              <h3 id="node-title">Node 1</h3>
+              <p class="small">
+                Use the saved neighbor set and current states. Change only the
+                anchor weight. This calculates one next step, not a new
+                long-term run.
+              </p>
+              <div id="incoming"></div>
+              <label for="anchor"
+                >Anchor weight <output id="anchor-output"></output
+                ><input
+                  id="anchor"
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="any"
+                  value="0.9" /></label
+              ><button id="restore-anchor" class="quiet" type="button">
+                Restore saved weight
+              </button>
+              <p id="update-result" role="status"></p>
+            </div>
+            <div class="metrics-panel">
+              <h3>Read both outcomes.</h3>
+              <p class="small">
+                All metrics below use the full saved 1200-step horizon. Small
+                spread does not establish proximity to the target.
+              </p>
+              <p class="small">
+                On narrow screens, pan the outcomes table to see all columns.
+              </p>
+              <div
+                class="table-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="All five control outcomes"
+              >
+                <table>
+                  <caption>
+                    Saved full-run outcomes · all five controls
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th>Control</th>
+                      <th>Final deviation ↓</th>
+                      <th>Final spread ↓</th>
+                      <th>Agreement step</th>
+                    </tr>
+                  </thead>
+                  <tbody id="metric-rows"></tbody>
+                </table>
+              </div>
+              <p id="suffix-note" class="small"></p>
+              <details>
+                <summary>Trajectory error and censoring details</summary>
+                <div id="extra-metrics"></div>
+                <p class="small">
+                  Agreement means range ≤0.1 for every later saved step
+                  through1200. “Not reached” is censored; no future convergence
+                  time is invented. The paper’s ultimate classification time is
+                  not known in an operating system.
+                </p>
+              </details>
+            </div>
+          </div>
+          <div class="handoff">
+            <div>
+              <h3>Save a review</h3>
+              <label for="note"
+                >Your note<textarea
+                  id="note"
+                  rows="2"
+                  maxlength="2000"
+                  placeholder="What evidence would you want next?"
+                ></textarea>
+              </label>
+              <div class="export-buttons">
+                <button id="json-export" type="button">
+                  Export review JSON ↓</button
+                ><button id="csv-export" type="button">
+                  Export trajectories CSV ↓</button
+                ><button id="clear-note" class="quiet" type="button">
+                  Clear note
+                </button>
+              </div>
+              <p id="note-status" role="status"></p>
+            </div>
+            <p class="small">
+              Notes stay in this browser. Exports include the saved case and
+              separately identify your one-update calculation. Full step-by-step
+              scientific arrays are in the repository.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="conditions" id="conditions" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Explore the full cohort</p>
+            <h2>Three cadences. Two graphs.</h2>
+          </div>
+          <p class="small">
+            Select a condition to open its 32 runs.<br />Final deviation
+            compares E with D; smaller is better.
+          </p>
+        </div>
+        <div id="condition-controls"></div>
+      </section>
+      <section class="reading">
+        <details>
+          <summary>What comes from the paper, and what is new here?</summary>
+          <p>
+            The original protocol combines a vanishing common anchor to initial
+            values with trust-weighted averaging. Trust comes from physical
+            observations, separately from the values robots exchange. Its
+            convergence result requires informative observations and a
+            legitimate graph that supports consensus.
+          </p>
+          <p>
+            This study independently implements the printed equations, then
+            introduces a synthetic shared refresh process. It tests wall-time,
+            known mean-rate and observed fresh-event clocks, with repeated and
+            deduplicated evidence controls. We did not locate or run the
+            authors’ original code or seed corpus. The bias recurrence used in
+            our checks is already in the paper.
+          </p>
+        </details>
+        <details>
+          <summary>What was actually run and checked?</summary>
+          <p>
+            192 cases, 960 control runs and 6,912,000 state updates. Inputs,
+            runner and checker were frozen before scoring. An independent scalar
+            reconstruction checks every update, all metrics and the primary
+            interval. All 64 independent-every-round negative controls have five
+            exactly identical trajectories. A fresh run reproduced all three
+            complete result files byte for byte.
+          </p>
+          <p>
+            The website projects 121 frames per run from the complete 1201-state
+            histories. Displays and one-update calculations are checked against
+            those scientific arrays. Full source, frozen protocol and
+            verification limits are in the repository.
+          </p>
+        </details>
+        <details>
+          <summary>Where the assumptions stop</summary>
+          <p>
+            The repeated-tag process departs from the paper’s main
+            independent-observation assumptions. A common trusted freshness
+            timestamp is assumed by the experiment; no decentralized or secure
+            metadata service has been built. These are abstract scalar states,
+            not measured vehicle speeds or deployed robot tests.
+          </p>
+          <p>
+            The primary comparison includes zero and does not establish an
+            improvement. All rate/fresh controls in the repeated-tag cases fail
+            to reach the agreement threshold by1200 and fail the final target
+            tolerance. Lower deviation alone is a tradeoff, not successful task
+            completion. No physical security guarantee, new convergence theorem
+            or supervision availability is implied.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <span>Signal Clock / Harsh Kashyap</span
+      ><a
+        href="https://github.com/Harsh23Kashyap/signal-clock/blob/main/FINDINGS.md"
+        >Findings & limitations ↗</a
+      ><a
+        href="https://github.com/Harsh23Kashyap/signal-clock/blob/main/PROTOCOL.md"
+        >Frozen protocol ↗</a
+      >
+    </footer>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
