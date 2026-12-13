@@ -1,0 +1,44 @@
+{
+  "paper": {
+    "title": "Confidence Boosts Trust-Based Resilience in Cooperative Multi-Robot Systems",
+    "version": "arXiv2506.08807v2",
+    "pages": 17,
+    "layout_lines": 1773,
+    "read_ranges": [
+      [
+        1,
+        240
+      ],
+      [
+        241,
+        490
+      ],
+      [
+        491,
+        740
+      ],
+      [
+        741,
+        990
+      ],
+      [
+        991,
+        1240
+      ],
+      [
+        1241,
+        1490
+      ],
+      [
+        1491,
+        1773
+      ]
+    ],
+    "coverage": "All extracted text throughEOF including appendices and references. Rendered page10 Figures4\u20137 and page14 projected-bias equations visually checked.",
+    "pdf_sha256": "e0631c3eb756ef2b255d0eae03a4c46dad4548e7f45cbeaa6caab3be9269ff64",
+    "text_sha256": "71aea629db91e6f88936cbd7e4be70a0b153ca696a14bcb89848cec393e5a512",
+    "extraction_warning": "pdftotext font-type/embedded-font mismatch; exit0."
+  },
+  "source_code": "No author code located in official paper/lab entry or focused title search. Independent equation implementation; no native-author execution.",
+  "study": "Prospective inputs, runner and independent checker prepared; no scoring yet."
+}

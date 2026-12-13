@@ -1,0 +1,15 @@
+# Stephanie Gil — paper reading
+
+Ballotta, Vékássy, Gil and Yemini, Confidence Boosts Trust-Based Resilience in Cooperative Multi-Robot Systems, arXiv2506.08807v2 (26 November2026). All17pages/1773layoutlines read through AppendixVI and references. Rendered page10 checked Figures4–7, topology and failure/agreement conventions; rendered page14 checked the exact bias recurrence and projected decomposition.
+
+The protocol updates each legitimate state using a common vanishing anchor to its initial condition and an average over currently trusted neighbors plus self. Trust is the cumulative sum of alpha−0.5; nonnegative cumulative trust retains a neighbor. Nominal consensus is Perron-weighted on a directed graph, not necessarily the arithmetic mean. The legitimate-only stochastic weight matrix must be primitive. Trust observations must be informative; the main model assumes independent observations across links and time, with correlations allowed only under additional conditions referenced in prior work. Attacker identities are fixed, communicated states bounded, and physical tags cannot be manipulated by the sender. Messages are instantaneous and exact in the model.
+
+A vanishing common confidence schedule gives consensus under these assumptions, but fast schedules retain early attack bias. The main exponential schedule trades speed for deviation. The authors compare exponential against polynomial degrees2,3,10,40 and against observation-window controls matched after a failure-rate grid search. These are paper-reported results, not our executions. The paper explicitly warns that decentralized robot-specific schedules can change the nominal consensus even without attackers. The AppendixIV Perron-projected scalar recurrence is already in the paper; neither that recurrence nor the need to tune confidence online is a novel contribution here.
+
+An official lab publication page and focused exact-title/code search did not locate a downloadable implementation. No author code, original seeds, original1000-run corpus or physical wireless system was acquired. A new study must call its implementation an independent equation-level implementation, not native author execution or exact original reproduction.
+
+## Prospective extension
+
+Examine evidence reuse when physical trust measurements refresh less often than robots exchange state. Compare the wall-clock exponential schedule with a known-mean-cadence control, an observed-freshness clock and deduplicated trust accumulation controls. Use identical authored graphs, attack values, fresh observations and refresh timestamps for every arm. Freshness timestamps are trusted experimental metadata, and the clock is common and globally available: this does not solve the paper's decentralized scheduling problem or establish security of such metadata in deployment. Held observations violate the main i.i.d. model; the extension is a stress test, not a counterexample to its theorem.
+
+No outcomes have been inspected before registration. No admissions availability established and no outreach sent.
