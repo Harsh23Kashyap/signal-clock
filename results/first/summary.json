@@ -1,0 +1,155 @@
+{
+  "cases": 192,
+  "arm_runs": 960,
+  "state_updates": 6912000,
+  "primary_cases": 128,
+  "primary_fresh_minus_rate_unique_deviation": 0.0036577051603951354,
+  "primary_seed_cluster_interval": [
+    -0.051593469300195115,
+    0.06288926525137994
+  ],
+  "primary_better": 58,
+  "primary_ties": 3,
+  "primary_worse": 67,
+  "by_refresh_interval": [
+    {
+      "B": 1,
+      "cases": 64,
+      "arms": [
+        {
+          "arm": "wall_repeated",
+          "mean_final_deviation": 0.1456663908708962,
+          "target_failures": 1,
+          "agreement_censored": 0,
+          "median_agreement_among_uncensored": 388.0,
+          "mean_trajectory_error": 0.4905096033000609
+        },
+        {
+          "arm": "rate_repeated",
+          "mean_final_deviation": 0.1456663908708962,
+          "target_failures": 1,
+          "agreement_censored": 0,
+          "median_agreement_among_uncensored": 388.0,
+          "mean_trajectory_error": 0.4905096033000609
+        },
+        {
+          "arm": "fresh_repeated",
+          "mean_final_deviation": 0.1456663908708962,
+          "target_failures": 1,
+          "agreement_censored": 0,
+          "median_agreement_among_uncensored": 388.0,
+          "mean_trajectory_error": 0.4905096033000609
+        },
+        {
+          "arm": "rate_unique",
+          "mean_final_deviation": 0.1456663908708962,
+          "target_failures": 1,
+          "agreement_censored": 0,
+          "median_agreement_among_uncensored": 388.0,
+          "mean_trajectory_error": 0.4905096033000609
+        },
+        {
+          "arm": "fresh_unique",
+          "mean_final_deviation": 0.1456663908708962,
+          "target_failures": 1,
+          "agreement_censored": 0,
+          "median_agreement_among_uncensored": 388.0,
+          "mean_trajectory_error": 0.4905096033000609
+        }
+      ]
+    },
+    {
+      "B": 8,
+      "cases": 64,
+      "arms": [
+        {
+          "arm": "wall_repeated",
+          "mean_final_deviation": 26.01851487749045,
+          "target_failures": 61,
+          "agreement_censored": 1,
+          "median_agreement_among_uncensored": 562.0,
+          "mean_trajectory_error": 20.498066809972343
+        },
+        {
+          "arm": "rate_repeated",
+          "mean_final_deviation": 2.188681444875627,
+          "target_failures": 64,
+          "agreement_censored": 64,
+          "median_agreement_among_uncensored": null,
+          "mean_trajectory_error": 2.635620188309419
+        },
+        {
+          "arm": "fresh_repeated",
+          "mean_final_deviation": 2.158275853799457,
+          "target_failures": 64,
+          "agreement_censored": 64,
+          "median_agreement_among_uncensored": null,
+          "mean_trajectory_error": 2.5928676949144918
+        },
+        {
+          "arm": "rate_unique",
+          "mean_final_deviation": 1.292085967475848,
+          "target_failures": 64,
+          "agreement_censored": 64,
+          "median_agreement_among_uncensored": null,
+          "mean_trajectory_error": 1.9534923199231589
+        },
+        {
+          "arm": "fresh_unique",
+          "mean_final_deviation": 1.3262378730674471,
+          "target_failures": 64,
+          "agreement_censored": 64,
+          "median_agreement_among_uncensored": null,
+          "mean_trajectory_error": 1.9508780479515277
+        }
+      ]
+    },
+    {
+      "B": 32,
+      "cases": 64,
+      "arms": [
+        {
+          "arm": "wall_repeated",
+          "mean_final_deviation": 33.27373852506895,
+          "target_failures": 64,
+          "agreement_censored": 5,
+          "median_agreement_among_uncensored": 624.0,
+          "mean_trajectory_error": 24.832242437661467
+        },
+        {
+          "arm": "rate_repeated",
+          "mean_final_deviation": 5.803874669728059,
+          "target_failures": 64,
+          "agreement_censored": 64,
+          "median_agreement_among_uncensored": null,
+          "mean_trajectory_error": 3.042616423725974
+        },
+        {
+          "arm": "fresh_repeated",
+          "mean_final_deviation": 5.624527475945566,
+          "target_failures": 64,
+          "agreement_censored": 64,
+          "median_agreement_among_uncensored": null,
+          "mean_trajectory_error": 3.022616987914235
+        },
+        {
+          "arm": "rate_unique",
+          "mean_final_deviation": 4.223745840881572,
+          "target_failures": 64,
+          "agreement_censored": 64,
+          "median_agreement_among_uncensored": null,
+          "mean_trajectory_error": 2.7829088889489766
+        },
+        {
+          "arm": "fresh_unique",
+          "mean_final_deviation": 4.196909345610763,
+          "target_failures": 64,
+          "agreement_censored": 64,
+          "median_agreement_among_uncensored": null,
+          "mean_trajectory_error": 2.7725332985403535
+        }
+      ]
+    }
+  ],
+  "scope": "Authored shared-freshness synthetic consensus stress test; independently implemented equations; no original author-code/robot/decentralized-system reproduction."
+}
