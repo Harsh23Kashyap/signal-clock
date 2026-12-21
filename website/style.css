@@ -123,7 +123,7 @@ nav a {
   text-decoration: none;
 }
 nav button {
-  font-size: 12px;
+  font-size: 13px;
 }
 .skip {
   position: absolute;
@@ -145,7 +145,7 @@ nav button {
   padding-block: 60px 50px;
 }
 .eyebrow {
-  font-size: 10px;
+  font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.16em;
   font-weight: 700;
@@ -203,22 +203,25 @@ p {
 }
 .credit {
   max-width: 370px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 18px;
 }
 .hero-figure {
   margin: 0;
   border: 1px solid var(--line);
-  background:
-    linear-gradient(transparent 31px, var(--graph) 32px, transparent 33px),
+  background: linear-gradient(
+      transparent 31px,
+      var(--graph) 32px,
+      transparent 33px
+    ),
     var(--panel);
   background-size: 100% 33px;
   padding: 25px 27px 20px;
-  transform: rotate(-1deg);
+  transform: none;
 }
 figcaption {
-  font-size: 11px;
+  font-size: 13px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -235,7 +238,7 @@ figcaption strong {
 }
 .hero-figure svg text {
   fill: var(--ink);
-  font: 13px var(--font);
+  font: 14px var(--font);
 }
 .axis {
   stroke: var(--line);
@@ -256,7 +259,7 @@ figcaption strong {
   stroke-width: 1.5;
 }
 .hero-figure p {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.7;
   color: var(--muted);
   margin-bottom: 0;
@@ -290,12 +293,12 @@ figcaption strong {
   margin-right: 5px;
 }
 .small {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.7;
 }
 .study .small {
-  font-size: 12px;
+  font-size: 13px;
 }
 .section-head {
   display: flex;
@@ -312,7 +315,7 @@ figcaption strong {
   background: transparent;
   text-decoration: underline;
   text-underline-offset: 4px;
-  font-size: 12px;
+  font-size: 13px;
   padding-left: 0;
 }
 .quiet:hover {
@@ -342,7 +345,7 @@ figcaption strong {
 }
 label {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 select,
@@ -373,7 +376,7 @@ textarea {
   margin-bottom: 25px;
 }
 .arm-controls button {
-  font-size: 12px;
+  font-size: 13px;
   flex: 1;
   white-space: nowrap;
   padding: 9px;
@@ -446,7 +449,7 @@ textarea {
   gap: 5px;
 }
 .node-buttons button {
-  font-size: 11px;
+  font-size: 13px;
   padding: 6px 3px;
   line-height: 1.4;
 }
@@ -470,7 +473,7 @@ textarea {
 }
 .clock-pair span {
   display: block;
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted);
 }
 .clock-pair strong {
@@ -485,7 +488,7 @@ textarea {
   margin: 12px 0;
 }
 .play-controls button {
-  font-size: 11px;
+  font-size: 13px;
   padding: 7px 10px;
 }
 .play-controls button:first-child {
@@ -510,7 +513,7 @@ input[type="range"] {
 }
 .current-stats span {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 .current-stats strong {
@@ -532,11 +535,11 @@ input[type="range"] {
   color: var(--ink);
 }
 #trajectory text {
-  font: 12px var(--font);
+  font: 16px var(--font);
   fill: var(--muted);
 }
 .pan-hint {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 8px;
 }
@@ -545,7 +548,7 @@ input[type="range"] {
   flex-wrap: wrap;
   gap: 13px;
   margin: 10px 0 15px;
-  font-size: 10px;
+  font-size: 13px;
 }
 .robot-legend span:before {
   content: "";
@@ -575,7 +578,7 @@ input[type="range"] {
   font-variant-numeric: tabular-nums;
 }
 .incoming-row {
-  font-size: 12px;
+  font-size: 13px;
   display: flex;
   justify-content: space-between;
   gap: 10px;
@@ -603,7 +606,7 @@ input[type="range"] {
 table {
   border-collapse: collapse;
   width: 100%;
-  font-size: 11px;
+  font-size: 13px;
   white-space: nowrap;
 }
 th,
@@ -623,7 +626,7 @@ th {
 }
 caption {
   text-align: left;
-  font-size: 11px;
+  font-size: 13px;
   padding: 10px;
   color: var(--muted);
 }
@@ -632,12 +635,12 @@ caption {
   padding-block: 12px;
 }
 .metrics-panel details p {
-  font-size: 12px;
+  font-size: 13px;
 }
 .extra-row {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: 13px;
   padding: 7px 0;
   border-bottom: 1px solid var(--line);
 }
@@ -660,10 +663,10 @@ caption {
   margin-top: 12px;
 }
 .export-buttons button {
-  font-size: 12px;
+  font-size: 13px;
 }
 #note-status {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 10px;
 }
@@ -686,7 +689,7 @@ caption {
   display: block;
 }
 #condition-controls span {
-  font-size: 12px;
+  font-size: 13px;
   display: block;
   color: var(--muted);
   margin-top: 5px;
@@ -715,7 +718,7 @@ footer {
   display: flex;
   justify-content: space-between;
   gap: 25px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   border-top: 1px solid var(--line);
   padding-block: 25px 35px;
@@ -784,12 +787,12 @@ footer {
   }
   nav {
     width: 100%;
-    font-size: 11px;
+    font-size: 13px;
     gap: 15px;
     justify-content: space-between;
   }
   nav button {
-    font-size: 10px;
+    font-size: 13px;
     padding: 7px 9px;
   }
   .hero {
@@ -828,7 +831,7 @@ footer {
     gap: 5px;
   }
   .arm-controls button {
-    font-size: 10px;
+    font-size: 13px;
     padding: 7px 9px;
     flex: 1 0 40%;
     white-space: normal;
@@ -841,7 +844,7 @@ footer {
     font-size: 29px;
   }
   .section-head .quiet {
-    font-size: 10px;
+    font-size: 13px;
     white-space: nowrap;
   }
   .network-panel,
@@ -880,10 +883,10 @@ footer {
     padding: 12px;
   }
   #condition-controls strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   #condition-controls span {
-    font-size: 11px;
+    font-size: 13px;
   }
   .conditions .section-head {
     display: block;
@@ -915,4 +918,44 @@ footer {
 }
 body.dark .network .chosen-label {
   fill: #162b3b;
+}
+
+.hero > *,
+.study > *,
+.selector-bar > *,
+.handoff > * {
+  min-width: 0;
+}
+.example-dot {
+  fill: var(--accent);
+}
+.network svg {
+  min-width: 400px;
+}
+.network {
+  overflow: auto;
+}
+@media (max-width: 900px) {
+  .hero,
+  .study {
+    grid-template-columns: 1fr;
+  }
+  .hero-figure {
+    max-width: 650px;
+    width: 100%;
+  }
+}
+@media (max-width: 380px) {
+  .primary {
+    min-width: 0;
+    width: 100%;
+    gap: 16px;
+  }
+  h1 {
+    font-size: 50px;
+  }
+  .result-strip {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
 }
