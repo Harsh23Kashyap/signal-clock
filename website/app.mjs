@@ -924,17 +924,20 @@ async function loadIndex() {
     $("catalog-state").append(b);
   }
 }
+let exampleWidth = 0;
 function renderExample() {
   const svg = document.querySelector(".hero-figure svg"),
     width = Math.max(1, svg.clientWidth),
     h = 180;
+  if (width === exampleWidth) return;
+  exampleWidth = width;
   svg.setAttribute("viewBox", `0 0 ${width} ${h}`);
   const left = 24,
     right = width - 24,
     x = (v) => left + (v / 40) * (right - left);
-  svg.innerHTML = `<title>Saved run 3: agreement near39.918, target5</title><desc>Wall/repeated control at step1200. Dots offset vertically to show all six states; position is a value, not a physical robot location.</desc><path class="axis" d="M${left} 85H${right}"/><path class="target" d="M${x(5)} 50V132"/><text x="${x(5)}" y="158" text-anchor="middle">Target 5</text><text x="${right}" y="26" text-anchor="end">All six ≈39.918</text>${Array.from({ length: 6 }, (_, i) => `<circle class="example-dot" cx="${x(39.918)}" cy="${55 + i * 12}" r="4"/>`).join("")}<text x="${left}" y="108">0</text><text x="${right}" y="158" text-anchor="end">40</text>`;
+  svg.innerHTML = `<title id="example-title">Saved run 3: agreement near 39.918, target 5</title><desc id="example-desc">Wall/repeated control at step1200. Dots offset vertically to show all six states; position is a value, not a physical robot location.</desc><path class="axis" d="M${left} 85H${right}"/><path class="target" d="M${x(5)} 50V132"/><text x="${x(5)}" y="158" text-anchor="middle">Target 5</text><text x="${right}" y="26" text-anchor="end">All six ≈39.918</text>${Array.from({ length: 6 }, (_, i) => `<circle class="example-dot" cx="${x(39.918)}" cy="${55 + i * 12}" r="4"/>`).join("")}<text x="${left}" y="108">0</text><text x="${right}" y="158" text-anchor="end">40</text>`;
 }
-new ResizeObserver(renderExample).observe(
+new ResizeObserver(() => requestAnimationFrame(renderExample)).observe(
   document.querySelector(".hero-figure"),
 );
 setReady(false);

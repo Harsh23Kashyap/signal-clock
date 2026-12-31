@@ -959,3 +959,18 @@ body.dark .network .chosen-label {
     flex-wrap: wrap;
   }
 }
+
+@media (max-width: 480px) {
+  .hero, .hero > div { min-width: 0; }
+  .hero h1, main h2 { overflow-wrap: anywhere; }
+  #open-desk { max-width: 100%; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 480px) {
+  #desk .section-head { display: grid; grid-template-columns: minmax(0, 1fr); }
+  #desk .section-head button, #desk p { overflow-wrap: anywhere; }
+  .arm-controls button { min-width: 0; flex-basis: 100%; overflow-wrap: anywhere; }
+  .selector-bar label:has(> select) { min-width: 0; overflow: clip; }
+  .selector-bar select { width: 100%; min-width: 0; min-height: max(44px, 1.65em); }
+  .selector-bar select:focus-visible { outline-offset: -3px; }
+}
