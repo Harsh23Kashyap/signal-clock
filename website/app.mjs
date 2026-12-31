@@ -622,7 +622,7 @@ function render() {
       })
       .join(
         "",
-      )}<rect class="malicious" x="178" y="1" width="44" height="42"/><text x="200" y="29" text-anchor="middle">M1</text><rect class="malicious" x="378" y="1" width="44" height="42"/><text x="400" y="29" text-anchor="middle">M2</text></svg><div class="node-buttons">${saved.states[frame].map((v, i) => `<button type="button" data-node="${i}" aria-pressed="${i === node}" aria-label="Robot ${i + 1}, value ${fmt(v)}">R${i + 1}<strong>${fmt(v, 2)}</strong></button>`).join("")}</div>`;
+      )}<rect class="malicious" x="178" y="1" width="44" height="42"/><text x="200" y="29" text-anchor="middle">M1</text><rect class="malicious" x="378" y="1" width="44" height="42"/><text x="400" y="29" text-anchor="middle">M2</text></svg><div class="node-buttons">${saved.states[frame].map((v, i) => `<button type="button" data-node="${i}" aria-pressed="${i === node}" aria-label="R${i + 1} ${fmt(v, 2)} — Robot ${i + 1}, value ${fmt(v)}">R${i + 1}<strong>${fmt(v, 2)}</strong></button>`).join("")}</div>`;
   for (const b of document.querySelectorAll("[data-node]"))
     b.onclick = () => {
       stop();
