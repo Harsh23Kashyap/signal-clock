@@ -576,6 +576,7 @@ function openDesk() {
   if (!index) return;
   $("desk").hidden = false;
   options();
+  $("desk").focus({ preventScroll: true });
   scrollDesk();
 }
 function setFrame(value) {
